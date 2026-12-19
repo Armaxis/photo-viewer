@@ -28,7 +28,7 @@ copy(JSON.stringify(album, null, 2));
 4. In the Squarespace project editor, use the [Kælan Mikla page](https://artemphotos.com/photos/kaelan-mikla-2025) as the layout reference. Add the saved Section 1 from Add Section → Saved, or add an Embed block in a Fluid Engine section. Open the block’s code snippet editor and replace the iframe with the code below, using the exact JSON slug and album title. Keep the native gallery section for hosting. The existing Custom CSS hides it on pages with the viewer embed.
 
 ~~~html
-<iframe title="Album photo carousel" src="https://armaxis.github.io/photo-viewer/?album=SLUG&amp;embed=1&amp;v=2" style="width:100%;height:100%;border:0;" allow="fullscreen" allowfullscreen></iframe>
+<iframe title="Album photo carousel" src="https://armaxis.github.io/photo-viewer/?album=SLUG&amp;embed=1&amp;v=3" style="width:100%;height:100%;border:0;" allow="fullscreen" allowfullscreen></iframe>
 ~~~
 
 5. In Fluid Engine, remove unused grid rows above the Embed block and resize the block and its section to center the viewer. Set the iframe to fill the block’s width and height as shown above. Adjust the mobile layout separately in the mobile editor, keeping the block tall enough for the image and thumbnail strip. Check the site’s existing mobile embed CSS if the height differs from the editor. Save and publish.
