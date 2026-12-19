@@ -25,13 +25,20 @@ copy(JSON.stringify(album, null, 2));
 ~~~
 
 3. In the personal [photo-viewer repository](https://github.com/Armaxis/photo-viewer), open albums.json and choose Edit. Add the copied object inside the top-level array, separated from the preceding object by a comma. Keep the closing bracket. Each slug must be unique. Commit to main. Check the Pages deployment under Actions and wait for it to finish.
-4. In the Squarespace project editor, add the saved section named Section 1 from Add Section → Saved. Open its Embed block and choose the code snippet editor. Replace the iframe with the code below, changing SLUG to the exact JSON slug and the title to the album name. Save and publish. Keep the native gallery section in place. The existing Custom CSS hides it on pages with the viewer embed.
+4. In the Squarespace project editor, use the [Kælan Mikla page](https://artemphotos.com/photos/kaelan-mikla-2025) as the layout reference. Add the saved Section 1 from Add Section → Saved, or add an Embed block in a Fluid Engine section. Open the block’s code snippet editor and replace the iframe with the code below, using the exact JSON slug and album title. Keep the native gallery section for hosting. The existing Custom CSS hides it on pages with the viewer embed.
 
 ~~~html
-<iframe title="Album photo carousel" src="https://armaxis.github.io/photo-viewer/?album=SLUG&amp;embed=1&amp;v=2" style="width:100%;height:min(60vw,520px);border:0;" allow="fullscreen" allowfullscreen></iframe>
+<iframe title="Album photo carousel" src="https://armaxis.github.io/photo-viewer/?album=SLUG&amp;embed=1&amp;v=2" style="width:100%;height:100%;border:0;" allow="fullscreen" allowfullscreen></iframe>
 ~~~
 
-5. Open the published page on desktop and phone. Check the first and last photos, image count, swipe, pinch zoom and fullscreen. Check that only the embedded viewer is visible. If the old gallery is also visible, the page’s gallery markup may need a matching Custom CSS selector. If the viewer says the album was not found, check the slug and Pages deployment.
+5. In Fluid Engine, remove unused grid rows above the Embed block and resize the block and its section to center the viewer. Set the iframe to fill the block’s width and height as shown above. Adjust the mobile layout separately in the mobile editor, keeping the block tall enough for the image and thumbnail strip. Check the site’s existing mobile embed CSS if the height differs from the editor. Save and publish.
+6. Open the published page on desktop and phone. Check the first and last photos, image count, swipe, pinch zoom and fullscreen. Check that only the embedded viewer is visible. If the old gallery is also visible, the page’s gallery markup may need a matching Custom CSS selector. If the viewer says the album was not found, check the slug and Pages deployment.
+
+## Viewer appearance and font
+
+The embedded viewer uses #171717 to match the site background. The thumbnail strip follows the active photo and supports tapping or horizontal scrolling. The counter uses 22px off-white text and the font family orpheus-pro, with Georgia as a fallback.
+
+Orpheus Pro from the Squarespace font library is licensed for Squarespace use. The separate GitHub Pages viewer needs its own licensed Adobe Fonts web project. If you have one, add Orpheus Pro to it and set ORPHEUS_WEB_PROJECT_ID in index.html to its ID. The viewer loads the Adobe-hosted stylesheet. Without an ID it uses the fallback. Do not copy Squarespace’s font files into the repository.
 
 ## Update an existing album
 
